@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>アニメを追加する</title>
+</head>
+<body>
+    <h2>アニメを追加する</h2>
+    <form action="/anime_add">
+        <label for="id">ID</label>
+        <input type="number" name="id" id="id" required><br>
+        <label for="title">タイトル</label>
+        <input type="text" name="title" id="title" required><br>
+        <label for="genre">ジャンル</label>
+        <input type="text" name="genre" id="genre" required><br>
+        <label for="year">放送開始年</label>
+        <input type="number" name="year" id="year" required><br>
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>

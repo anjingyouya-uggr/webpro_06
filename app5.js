@@ -98,4 +98,14 @@ app.get("/anime", (req, res) => {
   res.render('anime', { data: anime });
 });
 
+app.get("/anime_add", (req, res) => {
+  let id = Number( req.query.id );
+  let title = req.query.title;
+  let genre = req.query.genre;
+  let year = Number( req.query.year );
+  let newdata = { id: id, title: title, genre: genre, year: year };
+  anime.push( newdata );
+  res.render('anime', { data: anime });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
