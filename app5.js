@@ -85,4 +85,17 @@ app.get("/janken", (req, res) => {
   res.render( 'janken', display );
 });
 
+let anime = [
+  { id:1, title:"進撃の巨人", genre:"ダークファンタジー", year:2013 },
+  { id:2, title:"鬼滅の刃", genre:"アクション", year:2019 },
+  { id:3, title:"呪術廻戦", genre:"アクション", year:2020 },
+  { id:4, title:"SPY×FAMILY", genre:"コメディ", year:2022 },
+  { id:5, title:"ぼっち・ざ・ろっく！", genre:"音楽", year:2022 },
+  { id:6, title:"葬送のフリーレン", genre:"ファンタジー", year:2023 },
+];
+
+app.get("/anime", (req, res) => {
+  res.render('anime', { data: anime });
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
