@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/training/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>種目名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>鍛える部位</td><td><input type="text" name="part" id="part" value="<%= data.part %>" required></td></tr>
+      <tr><td>やり方</td><td><input type="text" name="howto" id="howto" value="<%= data.howto %>" required></td></tr>
+      <tr><td>注意するポイント</td><td><input type="text" name="caution" id="caution" value="<%= data.caution %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/training">一覧に戻る</a>
+</body>
+</html>

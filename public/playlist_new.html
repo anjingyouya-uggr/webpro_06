@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>曲の追加</title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+    <h2>曲の追加</h2>
+    <form action="/playlist" method="POST">
+        <label for="title">曲名：</label>
+        <input type="text" name="title" id="title" required><br>
+        <label for="artist">アーティスト：</label>
+        <input type="text" name="artist" id="artist" required><br>
+        <label for="genre">ジャンル：</label>
+        <input type="text" name="genre" id="genre" required><br>
+        <label for="year">リリース年：</label>
+        <input type="number" name="year" id="year" required><br>
+        <label for="like">好き度（1〜5）：</label>
+        <input type="number" name="like" id="like" min="1" max="5" required><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/playlist">一覧に戻る</a>
+</body>
+</html>

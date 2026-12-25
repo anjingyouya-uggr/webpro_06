@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/wishlist/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>商品名</td><td><input type="text" name="name" id="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>値段（円）</td><td><input type="number" name="price" id="price" value="<%= data.price %>" required></td></tr>
+      <tr><td>買ったかどうか</td><td>
+        <% if( data.bought == '済' ) { %>
+        <input type="radio" name="bought" value="未">未 <input type="radio" name="bought" value="済" checked>済
+        <% } else { %>
+        <input type="radio" name="bought" value="未" checked>未 <input type="radio" name="bought" value="済">済
+        <% } %>
+      </td></tr>
+      <tr><td>カテゴリ</td><td><input type="text" name="category" id="category" value="<%= data.category %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/wishlist">一覧に戻る</a>
+</body>
+</html>

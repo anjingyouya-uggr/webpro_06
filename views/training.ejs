@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>筋トレ種目図鑑</title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2>筋トレ種目図鑑</h2>
+  <form action="/training">
+    <label for="part">部位で絞り込み：</label>
+    <input type="text" name="part" id="part" value="<%= part %>" placeholder="例：胸">
+    <input type="submit" value="絞り込む">
+    <a href="/training">すべて表示</a>
+  </form>
+  <% if( part ) { %><p>「<%= part %>」の種目だけを表示しています．</p><% } %>
+  <table border="1">
+    <tr><th>種目名</th><th>鍛える部位</th><th>削除</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <% if( part == '' || row.part == part ) { %>
+      <tr>
+        <td><a href="/training/<%= number %>"><%= row.name %></a></td>
+        <td><a href="/training?part=<%= row.part %>"><%= row.part %></a></td>
+        <td><a href="/training/delete/<%= number %>">削除</a></td>
+      </tr>
+      <% } %>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <p>
+    <a href="/training/create">追加</a> |
+    <a href="/training/random">今日のメニューガチャ</a>
+  </p>
+</body>
+</html>

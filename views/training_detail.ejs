@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <% if( gacha ) { %><p>今日のメニューはこれ！</p><% } %>
+  <h2><%= data.name %></h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>種目名</td><td><%= data.name %></td></tr>
+    <tr><td>鍛える部位</td><td><%= data.part %></td></tr>
+    <tr><td>やり方</td><td><%= data.howto %></td></tr>
+    <tr><td>注意するポイント</td><td><%= data.caution %></td></tr>
+  </table>
+  <a href="/training/edit/<%= id %>">編集</a>
+  <% if( gacha ) { %><a href="/training/random">もう一回引く</a><% } %>
+  <a href="/training">一覧に戻る</a>
+</body>
+</html>

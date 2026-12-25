@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>買いたいものリスト</title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2>買いたいものリスト</h2>
+  <table border="1">
+    <tr><th>商品名</th><th>値段</th><th>買ったかどうか</th><th>削除</th></tr>
+    <% let number = 0 %>
+    <% let total = 0 %>
+    <% for( let row of data ) { %>
+      <% if( row.bought == '未' ) total += row.price %>
+      <tr>
+        <td><a href="/wishlist/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.price %>円</td>
+        <td><%= row.bought %></td>
+        <td><a href="/wishlist/delete/<%= number %>">削除</a></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <p>まだ買っていないものの合計：<%= total %>円</p>
+  <p><a href="/wishlist/create">追加</a></p>
+</body>
+</html>

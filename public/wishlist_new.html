@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>商品の追加</title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+    <h2>商品の追加</h2>
+    <form action="/wishlist" method="POST">
+        <label for="name">商品名：</label>
+        <input type="text" name="name" id="name" required><br>
+        <label for="price">値段（円）：</label>
+        <input type="number" name="price" id="price" required><br>
+        <label for="bought">買ったかどうか：</label>
+        <input type="radio" name="bought" id="bought" value="未" checked>未 <input type="radio" name="bought" value="済">済<br>
+        <label for="category">カテゴリ：</label>
+        <input type="text" name="category" id="category" required><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/wishlist">一覧に戻る</a>
+</body>
+</html>

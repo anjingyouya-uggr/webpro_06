@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -91,6 +92,189 @@ app.post("/keiyo2/update/:number", (req, res) => {
   station2[req.params.number].distance = req.body.distance;
   console.log( station2 );
   res.redirect('/keiyo2' );
+});
+
+// ---------- 筋トレ種目図鑑 ----------
+let training = [
+  { id:1, name:"ベンチプレス", part:"胸", howto:"ベンチに仰向けになり，バーを胸まで下ろして押し上げる", caution:"腰を反らしすぎない" },
+  { id:2, name:"スクワット", part:"脚", howto:"足を肩幅に開き，太ももが床と平行になるまでしゃがむ", caution:"膝がつま先より前に出ないようにする" },
+  { id:3, name:"懸垂", part:"背中", howto:"バーにぶら下がり，あごがバーを越えるまで体を引き上げる", caution:"反動を使わない" },
+];
+
+app.get("/training", (req, res) => {
+  // ?part=胸 のように部位が送られたら，その部位の種目だけを表示する
+  let part = '';
+  if( req.query.part ) part = req.query.part;
+  res.render('training', {data: training, part: part} );
+});
+
+app.get("/training/create", (req, res) => {
+  res.redirect('/public/training_new.html');
+});
+
+// 今日のメニューガチャ：ランダムに1件選んで詳細ページで表示する（/training/:number より上に書く）
+app.get("/training/random", (req, res) => {
+  if( training.length == 0 ) {
+    // 1件もないときは一覧に戻す
+    res.redirect('/training');
+  } else {
+    const number = Math.floor( Math.random() * training.length );
+    res.render('training_detail', {id: number, data: training[ number ], gacha: true} );
+  }
+});
+
+app.get("/training/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = training[ number ];
+  res.render('training_detail', {id: number, data: detail, gacha: false} );
+});
+
+app.get("/training/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = training[ number ];
+  res.render('training_edit', {id: number, data: detail} );
+});
+
+app.get("/training/delete/:number", (req, res) => {
+  training.splice( req.params.number, 1 );
+  res.redirect('/training' );
+});
+
+app.post("/training", (req, res) => {
+  const id = training.length + 1;
+  const name = req.body.name;
+  const part = req.body.part;
+  const howto = req.body.howto;
+  const caution = req.body.caution;
+  training.push( { id: id, name: name, part: part, howto: howto, caution: caution } );
+  console.log( training );
+  res.render('training', {data: training, part: ''} );
+});
+
+app.post("/training/update/:number", (req, res) => {
+  training[req.params.number].name = req.body.name;
+  training[req.params.number].part = req.body.part;
+  training[req.params.number].howto = req.body.howto;
+  training[req.params.number].caution = req.body.caution;
+  console.log( training );
+  res.redirect('/training' );
+});
+
+// ---------- 買いたいものリスト ----------
+let wishlist = [
+  { id:1, name:"ワイヤレスイヤホン", price:8000, bought:"未", category:"ガジェット" },
+  { id:2, name:"冬用のコート", price:12000, bought:"未", category:"服" },
+  { id:3, name:"プログラミングの本", price:3000, bought:"済", category:"本" },
+];
+
+app.get("/wishlist", (req, res) => {
+  res.render('wishlist', {data: wishlist} );
+});
+
+app.get("/wishlist/create", (req, res) => {
+  res.redirect('/public/wishlist_new.html');
+});
+
+app.get("/wishlist/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = wishlist[ number ];
+  res.render('wishlist_detail', {id: number, data: detail} );
+});
+
+app.get("/wishlist/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = wishlist[ number ];
+  res.render('wishlist_edit', {id: number, data: detail} );
+});
+
+app.get("/wishlist/delete/:number", (req, res) => {
+  wishlist.splice( req.params.number, 1 );
+  res.redirect('/wishlist' );
+});
+
+app.post("/wishlist", (req, res) => {
+  const id = wishlist.length + 1;
+  const name = req.body.name;
+  const price = Number(req.body.price);
+  const bought = req.body.bought;
+  const category = req.body.category;
+  wishlist.push( { id: id, name: name, price: price, bought: bought, category: category } );
+  console.log( wishlist );
+  res.render('wishlist', {data: wishlist} );
+});
+
+app.post("/wishlist/update/:number", (req, res) => {
+  wishlist[req.params.number].name = req.body.name;
+  wishlist[req.params.number].price = Number(req.body.price);
+  wishlist[req.params.number].bought = req.body.bought;
+  wishlist[req.params.number].category = req.body.category;
+  console.log( wishlist );
+  res.redirect('/wishlist' );
+});
+
+// ---------- 音楽の擬似プレイリスト ----------
+let playlist = [
+  { id:1, title:"Week End", artist:"星野源", genre:"J-POP", year:2019, like:5 },
+  { id:2, title:"冥冥", artist:"Chevon", genre:"ロック", year:2026, like:5 },
+  { id:3, title:"色水", artist:"おいしくるメロンパン", genre:"ロック", year:2016, like:5 },
+];
+
+app.get("/playlist", (req, res) => {
+  res.render('playlist', {data: playlist} );
+});
+
+app.get("/playlist/create", (req, res) => {
+  res.redirect('/public/playlist_new.html');
+});
+
+// 今日聴く曲ガチャ：ランダムに1件選んで詳細ページで表示する（/playlist/:number より上に書く）
+app.get("/playlist/random", (req, res) => {
+  if( playlist.length == 0 ) {
+    // 1件もないときは一覧に戻す
+    res.redirect('/playlist');
+  } else {
+    const number = Math.floor( Math.random() * playlist.length );
+    res.render('playlist_detail', {id: number, data: playlist[ number ], gacha: true} );
+  }
+});
+
+app.get("/playlist/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = playlist[ number ];
+  res.render('playlist_detail', {id: number, data: detail, gacha: false} );
+});
+
+app.get("/playlist/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = playlist[ number ];
+  res.render('playlist_edit', {id: number, data: detail} );
+});
+
+app.get("/playlist/delete/:number", (req, res) => {
+  playlist.splice( req.params.number, 1 );
+  res.redirect('/playlist' );
+});
+
+app.post("/playlist", (req, res) => {
+  const id = playlist.length + 1;
+  const title = req.body.title;
+  const artist = req.body.artist;
+  const genre = req.body.genre;
+  const year = Number(req.body.year);
+  const like = Number(req.body.like);
+  playlist.push( { id: id, title: title, artist: artist, genre: genre, year: year, like: like } );
+  console.log( playlist );
+  res.render('playlist', {data: playlist} );
+});
+
+app.post("/playlist/update/:number", (req, res) => {
+  playlist[req.params.number].title = req.body.title;
+  playlist[req.params.number].artist = req.body.artist;
+  playlist[req.params.number].genre = req.body.genre;
+  playlist[req.params.number].year = Number(req.body.year);
+  playlist[req.params.number].like = Number(req.body.like);
+  console.log( playlist );
+  res.redirect('/playlist' );
 });
 
 app.get("/hello1", (req, res) => {

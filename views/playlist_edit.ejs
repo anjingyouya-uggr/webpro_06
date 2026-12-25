@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/playlist/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>曲名</td><td><input type="text" name="title" id="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>アーティスト</td><td><input type="text" name="artist" id="artist" value="<%= data.artist %>" required></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" id="genre" value="<%= data.genre %>" required></td></tr>
+      <tr><td>リリース年</td><td><input type="number" name="year" id="year" value="<%= data.year %>" required></td></tr>
+      <tr><td>好き度（1〜5）</td><td><input type="number" name="like" id="like" min="1" max="5" value="<%= data.like %>" required></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/playlist">一覧に戻る</a>
+</body>
+</html>

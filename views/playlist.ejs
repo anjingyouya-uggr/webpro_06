@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>音楽の擬似プレイリスト</title>
+</head>
+<body>
+  <nav>
+    <a href="/public/top.html">トップ</a> |
+    <a href="/training">筋トレ種目図鑑</a> |
+    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2>音楽の擬似プレイリスト</h2>
+  <% let stars = ['☆☆☆☆☆', '★☆☆☆☆', '★★☆☆☆', '★★★☆☆', '★★★★☆', '★★★★★'] %>
+  <table border="1">
+    <tr><th>曲名</th><th>アーティスト</th><th>好き度</th><th>削除</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><a href="/playlist/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.artist %></td>
+        <td><%= stars[ row.like ] %></td>
+        <td><a href="/playlist/delete/<%= number %>">削除</a></td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <p>
+    <a href="/playlist/create">追加</a> |
+    <a href="/playlist/random">今日聴く曲ガチャ</a>
+  </p>
+</body>
+</html>
