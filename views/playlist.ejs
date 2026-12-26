@@ -3,32 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <title>音楽の擬似プレイリスト</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
-<body>
+<body class="playlist">
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
-    <a href="/playlist">音楽の擬似プレイリスト</a>
+    <a href="/public/top.html">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
+    <a href="/playlist" class="now">音楽の擬似プレイリスト</a>
   </nav>
-  <h2>音楽の擬似プレイリスト</h2>
+  <h2>🎵 音楽の擬似プレイリスト</h2>
   <% let stars = ['☆☆☆☆☆', '★☆☆☆☆', '★★☆☆☆', '★★★☆☆', '★★★★☆', '★★★★★'] %>
-  <table border="1">
-    <tr><th>曲名</th><th>アーティスト</th><th>好き度</th><th>削除</th></tr>
-    <% let number = 0 %>
+  <p>
+    並べ替え：
+    <a href="/playlist" class="tag">登録した順</a>
+    <a href="/playlist?sort=like" class="tag">好き度の高い順</a>
+    <a href="/playlist?sort=bpm" class="tag">BPMの速い順</a>
+  </p>
+  <p>
+    ダンス：
+    <a href="/playlist?dance=踊れる" class="tag">踊れる</a>
+    <a href="/playlist?dance=練習中" class="tag">練習中</a>
+    <a href="/playlist?dance=まだ" class="tag">まだ</a>
+    <a href="/playlist">すべて表示</a>
+  </p>
+  <% if( sort == 'like' ) { %><p>好き度の高い順に並べています．</p><% } %>
+  <% if( sort == 'bpm' ) { %><p>BPMの速い順に並べています．</p><% } %>
+  <% if( dance ) { %><p>「<%= dance %>」の曲だけを表示しています．</p><% } %>
+  <table>
+    <tr><th>曲名</th><th>アーティスト</th><th>リリース年</th><th>好き度</th><th>BPM</th><th>ダンス</th><th>公式MV</th><th>削除</th></tr>
+    <% let can = 0 %>
     <% for( let row of data ) { %>
+      <% let number = playlist.indexOf( row ) %>
+      <% if( row.dance == '踊れる' ) can += 1 %>
+      <% if( dance == '' || row.dance == dance ) { %>
       <tr>
         <td><a href="/playlist/<%= number %>"><%= row.title %></a></td>
         <td><%= row.artist %></td>
-        <td><%= stars[ row.like ] %></td>
-        <td><a href="/playlist/delete/<%= number %>">削除</a></td>
+        <td><%= row.year %></td>
+        <td class="star"><%= stars[ row.like ] %></td>
+        <td><%= row.bpm %></td>
+        <td><span class="tag"><%= row.dance %></span></td>
+        <td><% if( row.mv ) { %><a href="<%= row.mv %>" target="_blank">見る</a><% } else { %>ー<% } %></td>
+        <td><a href="/playlist/delete/<%= number %>" class="delete">削除</a></td>
       </tr>
-      <% number += 1 %>
+      <% } %>
     <% } %>
   </table>
+  <p class="total">🕺 踊れる曲：<%= can %>曲 / 全部で<%= data.length %>曲</p>
   <p>
-    <a href="/playlist/create">追加</a> |
-    <a href="/playlist/random">今日聴く曲ガチャ</a>
+    <a href="/playlist/create" class="button">追加</a>
+    <a href="/playlist/random" class="button">今日踊る曲ガチャ</a>
   </p>
 </body>
 </html>

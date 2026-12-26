@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title><%= data.title %></title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
-<body>
+<body class="playlist">
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
-    <a href="/playlist">音楽の擬似プレイリスト</a>
+    <a href="/public/top.html">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
+    <a href="/playlist" class="now">音楽の擬似プレイリスト</a>
   </nav>
   <h2><%= data.title %>の編集</h2>
   <form action="/playlist/update/<%= id %>" method="POST">
@@ -20,6 +21,13 @@
       <tr><td>ジャンル</td><td><input type="text" name="genre" id="genre" value="<%= data.genre %>" required></td></tr>
       <tr><td>リリース年</td><td><input type="number" name="year" id="year" value="<%= data.year %>" required></td></tr>
       <tr><td>好き度（1〜5）</td><td><input type="number" name="like" id="like" min="1" max="5" value="<%= data.like %>" required></td></tr>
+      <tr><td>BPM</td><td><input type="number" name="bpm" id="bpm" min="30" max="300" value="<%= data.bpm %>" required></td></tr>
+      <tr><td>公式MVのURL（なければ空欄）</td><td><input type="url" name="mv" id="mv" pattern="https://.*" value="<%= data.mv %>"></td></tr>
+      <tr><td>ダンス</td><td>
+        <% for( let dance of ['踊れる', '練習中', 'まだ'] ) { %>
+        <input type="radio" name="dance" value="<%= dance %>" <% if( data.dance == dance ) { %>checked<% } %>><%= dance %>
+        <% } %>
+      </td></tr>
     </table>
     <input type="submit" value="登録">
   </form>

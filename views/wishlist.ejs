@@ -3,31 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <title>買いたいものリスト</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
-<body>
+<body class="wishlist">
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/public/top.html">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist" class="now">買いたいものリスト</a>
     <a href="/playlist">音楽の擬似プレイリスト</a>
   </nav>
-  <h2>買いたいものリスト</h2>
-  <table border="1">
+  <h2>🛒 買いたいものリスト</h2>
+  <p>
+    絞り込み：
+    <a href="/wishlist?bought=未" class="tag">まだ買っていないもの</a>
+    <a href="/wishlist">すべて表示</a>
+  </p>
+  <% if( bought ) { %><p>「<%= bought %>」の商品だけを表示しています．</p><% } %>
+  <table>
     <tr><th>商品名</th><th>値段</th><th>買ったかどうか</th><th>削除</th></tr>
     <% let number = 0 %>
     <% let total = 0 %>
     <% for( let row of data ) { %>
       <% if( row.bought == '未' ) total += row.price %>
+      <% if( bought == '' || row.bought == bought ) { %>
+      <% if( row.bought == '済' ) { %>
+      <tr class="bought">
+      <% } else { %>
       <tr>
+      <% } %>
         <td><a href="/wishlist/<%= number %>"><%= row.name %></a></td>
-        <td><%= row.price %>円</td>
-        <td><%= row.bought %></td>
-        <td><a href="/wishlist/delete/<%= number %>">削除</a></td>
+        <td class="price"><%= row.price %>円</td>
+        <td><span class="tag"><%= row.bought %></span></td>
+        <td><a href="/wishlist/delete/<%= number %>" class="delete">削除</a></td>
       </tr>
+      <% } %>
       <% number += 1 %>
     <% } %>
   </table>
-  <p>まだ買っていないものの合計：<%= total %>円</p>
-  <p><a href="/wishlist/create">追加</a></p>
+  <p class="total">まだ買っていないものの合計：<%= total %>円</p>
+  <form action="/wishlist">
+    <label for="budget">予算（円）：</label>
+    <input type="number" name="budget" id="budget" min="1" value="<% if( budget > 0 ) { %><%= budget %><% } %>" placeholder="例：15000" required>
+    <input type="submit" value="買えるか調べる">
+  </form>
+  <% if( budget > 0 ) { %>
+    <% if( budget >= total ) { %>
+    <p class="gacha">🎉 全部買えます！ 残りは<%= budget - total %>円です．</p>
+    <% } else { %>
+    <p class="warning">あと<%= total - budget %>円足りません．</p>
+    <% } %>
+  <% } %>
+  <p><a href="/wishlist/create" class="button">追加</a></p>
 </body>
 </html>

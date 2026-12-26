@@ -3,25 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <title><%= data.name %></title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
-<body>
+<body class="training">
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/public/top.html">トップ</a>
+    <a href="/training" class="now">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
     <a href="/playlist">音楽の擬似プレイリスト</a>
   </nav>
-  <% if( gacha ) { %><p>今日のメニューはこれ！</p><% } %>
+  <% if( gacha ) { %><p class="gacha">🎉 今日のメニューはこれ！ 🎉</p><% } %>
   <h2><%= data.name %></h2>
-  <table border="1">
+  <table>
     <tr><th>項目</th><th>データ</th></tr>
     <tr><td>種目名</td><td><%= data.name %></td></tr>
-    <tr><td>鍛える部位</td><td><%= data.part %></td></tr>
+    <tr><td>鍛える部位</td><td><span class="tag"><%= data.part %></span></td></tr>
     <tr><td>やり方</td><td><%= data.howto %></td></tr>
     <tr><td>注意するポイント</td><td><%= data.caution %></td></tr>
+    <tr><td>やった回数</td><td><%= data.count %>回</td></tr>
   </table>
-  <a href="/training/edit/<%= id %>">編集</a>
-  <% if( gacha ) { %><a href="/training/random">もう一回引く</a><% } %>
+  <form action="/training/done/<%= id %>" method="POST">
+    <input type="submit" value="今日やった">
+  </form>
+  <a href="/training/edit/<%= id %>" class="button">編集</a>
+  <% if( gacha ) { %><a href="/training/random" class="button">もう一回引く</a><% } %>
   <a href="/training">一覧に戻る</a>
 </body>
 </html>

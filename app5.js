@@ -96,9 +96,14 @@ app.post("/keiyo2/update/:number", (req, res) => {
 
 // ---------- 筋トレ種目図鑑 ----------
 let training = [
-  { id:1, name:"ベンチプレス", part:"胸", howto:"ベンチに仰向けになり，バーを胸まで下ろして押し上げる", caution:"腰を反らしすぎない" },
-  { id:2, name:"スクワット", part:"脚", howto:"足を肩幅に開き，太ももが床と平行になるまでしゃがむ", caution:"膝がつま先より前に出ないようにする" },
-  { id:3, name:"懸垂", part:"背中", howto:"バーにぶら下がり，あごがバーを越えるまで体を引き上げる", caution:"反動を使わない" },
+  { id:1, name:"ベンチプレス", part:"胸", howto:"ベンチに仰向けになり，バーを胸まで下ろして押し上げる", caution:"腰を反らしすぎない", count:0 },
+  { id:2, name:"スクワット", part:"脚", howto:"足を肩幅に開き，太ももが床と平行になるまでしゃがむ", caution:"膝がつま先より前に出ないようにする", count:0 },
+  { id:3, name:"懸垂", part:"背中", howto:"バーにぶら下がり，あごがバーを越えるまで体を引き上げる", caution:"反動を使わない", count:0 },
+  { id:4, name:"腕立て伏せ", part:"胸", howto:"手を肩幅より少し広くつき，胸が床に近づくまで体を下ろして押し上げる", caution:"頭からかかとまでをまっすぐに保つ", count:0 },
+  { id:5, name:"デッドリフト", part:"背中", howto:"床に置いたバーを握り，背筋を伸ばしたまま立ち上がる", caution:"背中を丸めない", count:0 },
+  { id:6, name:"ショルダープレス", part:"肩", howto:"ダンベルを耳の高さで構え，頭の上まで押し上げる", caution:"腰を反らさない", count:0 },
+  { id:7, name:"アームカール", part:"腕", howto:"ダンベルを持ち，肘を曲げて肩の近くまで持ち上げる", caution:"肘の位置を動かさない", count:0 },
+  { id:8, name:"プランク", part:"腹", howto:"肘とつま先で体を支え，そのままの姿勢を保つ", caution:"お尻を上げたり下げたりしない", count:0 },
 ];
 
 app.get("/training", (req, res) => {
@@ -124,19 +129,31 @@ app.get("/training/random", (req, res) => {
 });
 
 app.get("/training/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
   const detail = training[ number ];
   res.render('training_detail', {id: number, data: detail, gacha: false} );
 });
 
 app.get("/training/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
   const detail = training[ number ];
   res.render('training_edit', {id: number, data: detail} );
 });
 
+// 削除の確認画面を表示する（まだ削除しない）
 app.get("/training/delete/:number", (req, res) => {
-  training.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
+  res.render('delete', {system: 'training', id: number, name: training[ number ].name} );
+});
+
+// 確認画面で「削除する」が押されたら，ここで削除する
+app.post("/training/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
+  training.splice( number, 1 );
   res.redirect('/training' );
 });
 
@@ -146,17 +163,27 @@ app.post("/training", (req, res) => {
   const part = req.body.part;
   const howto = req.body.howto;
   const caution = req.body.caution;
-  training.push( { id: id, name: name, part: part, howto: howto, caution: caution } );
+  training.push( { id: id, name: name, part: part, howto: howto, caution: caution, count: 0 } );
   console.log( training );
   res.render('training', {data: training, part: ''} );
 });
 
 app.post("/training/update/:number", (req, res) => {
-  training[req.params.number].name = req.body.name;
-  training[req.params.number].part = req.body.part;
-  training[req.params.number].howto = req.body.howto;
-  training[req.params.number].caution = req.body.caution;
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
+  training[ number ].name = req.body.name;
+  training[ number ].part = req.body.part;
+  training[ number ].howto = req.body.howto;
+  training[ number ].caution = req.body.caution;
   console.log( training );
+  res.redirect('/training' );
+});
+
+// 「今日やった」が押されたら，その種目の回数を1増やす
+app.post("/training/done/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !training[ number ] ) return res.status(404).render('notfound', {system: 'training'} );
+  training[ number ].count += 1;
   res.redirect('/training' );
 });
 
@@ -165,10 +192,21 @@ let wishlist = [
   { id:1, name:"ワイヤレスイヤホン", price:8000, bought:"未", category:"ガジェット" },
   { id:2, name:"冬用のコート", price:12000, bought:"未", category:"服" },
   { id:3, name:"プログラミングの本", price:3000, bought:"済", category:"本" },
+  { id:4, name:"モバイルバッテリー", price:4000, bought:"未", category:"ガジェット" },
+  { id:5, name:"リュック", price:7000, bought:"未", category:"バッグ" },
+  { id:6, name:"プロテイン", price:4500, bought:"済", category:"食品" },
+  { id:7, name:"デスクライト", price:3500, bought:"未", category:"家具" },
+  { id:8, name:"トレーニングウェア", price:5000, bought:"未", category:"服" },
 ];
 
 app.get("/wishlist", (req, res) => {
-  res.render('wishlist', {data: wishlist} );
+  // ?budget=15000 のように予算が送られたら，合計金額と比べる
+  let budget = 0;
+  if( req.query.budget > 0 ) budget = Number( req.query.budget );
+  // ?bought=未 のように送られたら，その商品だけを表示する
+  let bought = '';
+  if( req.query.bought ) bought = req.query.bought;
+  res.render('wishlist', {data: wishlist, budget: budget, bought: bought} );
 });
 
 app.get("/wishlist/create", (req, res) => {
@@ -176,19 +214,31 @@ app.get("/wishlist/create", (req, res) => {
 });
 
 app.get("/wishlist/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !wishlist[ number ] ) return res.status(404).render('notfound', {system: 'wishlist'} );
   const detail = wishlist[ number ];
   res.render('wishlist_detail', {id: number, data: detail} );
 });
 
 app.get("/wishlist/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !wishlist[ number ] ) return res.status(404).render('notfound', {system: 'wishlist'} );
   const detail = wishlist[ number ];
   res.render('wishlist_edit', {id: number, data: detail} );
 });
 
+// 削除の確認画面を表示する（まだ削除しない）
 app.get("/wishlist/delete/:number", (req, res) => {
-  wishlist.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( !wishlist[ number ] ) return res.status(404).render('notfound', {system: 'wishlist'} );
+  res.render('delete', {system: 'wishlist', id: number, name: wishlist[ number ].name} );
+});
+
+// 確認画面で「削除する」が押されたら，ここで削除する
+app.post("/wishlist/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !wishlist[ number ] ) return res.status(404).render('notfound', {system: 'wishlist'} );
+  wishlist.splice( number, 1 );
   res.redirect('/wishlist' );
 });
 
@@ -200,58 +250,98 @@ app.post("/wishlist", (req, res) => {
   const category = req.body.category;
   wishlist.push( { id: id, name: name, price: price, bought: bought, category: category } );
   console.log( wishlist );
-  res.render('wishlist', {data: wishlist} );
+  res.render('wishlist', {data: wishlist, budget: 0, bought: ''} );
 });
 
 app.post("/wishlist/update/:number", (req, res) => {
-  wishlist[req.params.number].name = req.body.name;
-  wishlist[req.params.number].price = Number(req.body.price);
-  wishlist[req.params.number].bought = req.body.bought;
-  wishlist[req.params.number].category = req.body.category;
+  const number = Number( req.params.number );
+  if( !wishlist[ number ] ) return res.status(404).render('notfound', {system: 'wishlist'} );
+  wishlist[ number ].name = req.body.name;
+  wishlist[ number ].price = Number(req.body.price);
+  wishlist[ number ].bought = req.body.bought;
+  wishlist[ number ].category = req.body.category;
   console.log( wishlist );
   res.redirect('/wishlist' );
 });
 
 // ---------- 音楽の擬似プレイリスト ----------
 let playlist = [
-  { id:1, title:"Week End", artist:"星野源", genre:"J-POP", year:2019, like:5 },
-  { id:2, title:"冥冥", artist:"Chevon", genre:"ロック", year:2026, like:5 },
-  { id:3, title:"色水", artist:"おいしくるメロンパン", genre:"ロック", year:2016, like:5 },
+  { id:1, title:"Week End", artist:"星野源", genre:"J-POP", year:2019, like:5, bpm:133, dance:"まだ", mv:"https://www.youtube.com/watch?v=F4kUnm4nOpI" },
+  { id:2, title:"冥冥", artist:"Chevon", genre:"ロック", year:2026, like:5, bpm:134, dance:"まだ", mv:"https://www.youtube.com/watch?v=cJSttNbgqJI" },
+  { id:3, title:"色水", artist:"おいしくるメロンパン", genre:"ロック", year:2016, like:5, bpm:106, dance:"まだ", mv:"https://www.youtube.com/watch?v=RXKsBPv9BMk" },
+  { id:4, title:"恋", artist:"星野源", genre:"J-POP", year:2016, like:4, bpm:158, dance:"踊れる", mv:"https://www.youtube.com/watch?v=jhOVibLEDhA" },
+  { id:5, title:"SUN", artist:"星野源", genre:"J-POP", year:2015, like:3, bpm:108, dance:"まだ", mv:"https://www.youtube.com/watch?v=7gcCRAl58u4" },
+  { id:6, title:"不思議", artist:"星野源", genre:"J-POP", year:2021, like:4, bpm:89, dance:"まだ", mv:"https://www.youtube.com/watch?v=ilnLczvLGAY" },
+  { id:7, title:"光ってろ正義", artist:"Chevon", genre:"ロック", year:2023, like:3, bpm:140, dance:"まだ", mv:"https://www.youtube.com/watch?v=iUOsnAfYoHc" },
+  { id:8, title:"ダンス・デカダンス", artist:"Chevon", genre:"ロック", year:2024, like:4, bpm:154, dance:"まだ", mv:"https://www.youtube.com/watch?v=nJ_jkiYmDR0" },
+  { id:9, title:"引退公演 1曲目", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:130, dance:"練習中", mv:"" },
+  { id:10, title:"引退公演 2曲目", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:103, dance:"練習中", mv:"" },
+  { id:11, title:"引退公演 3曲目", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:132, dance:"練習中", mv:"" },
+  { id:12, title:"引退ナンバー", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:127, dance:"練習中", mv:"" },
+  { id:13, title:"フェス2026", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:123, dance:"練習中", mv:"" },
+  { id:14, title:"ヅマ", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:115, dance:"練習中", mv:"" },
+  { id:15, title:"ユ×ト×ソ ナンバー", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:94, dance:"練習中", mv:"" },
+  { id:16, title:"は…ナンバー", artist:"ダンス用の音源", genre:"ダンスナンバー", year:2026, like:5, bpm:154, dance:"練習中", mv:"" },
 ];
 
 app.get("/playlist", (req, res) => {
-  res.render('playlist', {data: playlist} );
+  // ?sort=like なら好き度の高い順，bpm なら速い順に並べる
+  let sort = '';
+  if( req.query.sort ) sort = req.query.sort;
+  const list = playlist.slice();   // 元の配列の順番を変えないように，コピーを並べ替える
+  if( sort == 'like' ) list.sort( (a, b) => b.like - a.like );
+  if( sort == 'bpm' ) list.sort( (a, b) => b.bpm - a.bpm );
+  // ?dance=練習中 のように送られたら，その曲だけを表示する
+  let dance = '';
+  if( req.query.dance ) dance = req.query.dance;
+  res.render('playlist', {data: list, playlist: playlist, sort: sort, dance: dance} );
 });
 
 app.get("/playlist/create", (req, res) => {
   res.redirect('/public/playlist_new.html');
 });
 
-// 今日聴く曲ガチャ：ランダムに1件選んで詳細ページで表示する（/playlist/:number より上に書く）
+// 今日踊る曲ガチャ：「踊れる」か「練習中」の曲からランダムに1件選ぶ（/playlist/:number より上に書く）
 app.get("/playlist/random", (req, res) => {
-  if( playlist.length == 0 ) {
-    // 1件もないときは一覧に戻す
+  const list = [];
+  for( let row of playlist ) {
+    if( row.dance == '踊れる' || row.dance == '練習中' ) list.push( row );
+  }
+  if( list.length == 0 ) {
+    // 踊る曲がないときは一覧に戻す
     res.redirect('/playlist');
   } else {
-    const number = Math.floor( Math.random() * playlist.length );
-    res.render('playlist_detail', {id: number, data: playlist[ number ], gacha: true} );
+    const song = list[ Math.floor( Math.random() * list.length ) ];
+    res.render('playlist_detail', {id: playlist.indexOf( song ), data: song, gacha: true} );
   }
 });
 
 app.get("/playlist/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !playlist[ number ] ) return res.status(404).render('notfound', {system: 'playlist'} );
   const detail = playlist[ number ];
   res.render('playlist_detail', {id: number, data: detail, gacha: false} );
 });
 
 app.get("/playlist/edit/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number( req.params.number );
+  if( !playlist[ number ] ) return res.status(404).render('notfound', {system: 'playlist'} );
   const detail = playlist[ number ];
   res.render('playlist_edit', {id: number, data: detail} );
 });
 
+// 削除の確認画面を表示する（まだ削除しない）
 app.get("/playlist/delete/:number", (req, res) => {
-  playlist.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( !playlist[ number ] ) return res.status(404).render('notfound', {system: 'playlist'} );
+  res.render('delete', {system: 'playlist', id: number, name: playlist[ number ].title} );
+});
+
+// 確認画面で「削除する」が押されたら，ここで削除する
+app.post("/playlist/delete/:number", (req, res) => {
+  const number = Number( req.params.number );
+  if( !playlist[ number ] ) return res.status(404).render('notfound', {system: 'playlist'} );
+  playlist.splice( number, 1 );
   res.redirect('/playlist' );
 });
 
@@ -262,17 +352,25 @@ app.post("/playlist", (req, res) => {
   const genre = req.body.genre;
   const year = Number(req.body.year);
   const like = Number(req.body.like);
-  playlist.push( { id: id, title: title, artist: artist, genre: genre, year: year, like: like } );
+  const bpm = Number(req.body.bpm);
+  const dance = req.body.dance;
+  const mv = req.body.mv;
+  playlist.push( { id: id, title: title, artist: artist, genre: genre, year: year, like: like, bpm: bpm, dance: dance, mv: mv } );
   console.log( playlist );
-  res.render('playlist', {data: playlist} );
+  res.render('playlist', {data: playlist, playlist: playlist, sort: '', dance: ''} );
 });
 
 app.post("/playlist/update/:number", (req, res) => {
-  playlist[req.params.number].title = req.body.title;
-  playlist[req.params.number].artist = req.body.artist;
-  playlist[req.params.number].genre = req.body.genre;
-  playlist[req.params.number].year = Number(req.body.year);
-  playlist[req.params.number].like = Number(req.body.like);
+  const number = Number( req.params.number );
+  if( !playlist[ number ] ) return res.status(404).render('notfound', {system: 'playlist'} );
+  playlist[ number ].title = req.body.title;
+  playlist[ number ].artist = req.body.artist;
+  playlist[ number ].genre = req.body.genre;
+  playlist[ number ].year = Number(req.body.year);
+  playlist[ number ].like = Number(req.body.like);
+  playlist[ number ].bpm = Number(req.body.bpm);
+  playlist[ number ].dance = req.body.dance;
+  playlist[ number ].mv = req.body.mv;
   console.log( playlist );
   res.redirect('/playlist' );
 });

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>削除の確認</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body class="<%= system %>">
+  <nav>
+    <a href="/public/top.html">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
+    <a href="/playlist">音楽の擬似プレイリスト</a>
+  </nav>
+  <h2>削除の確認</h2>
+  <p class="warning">「<%= name %>」を本当に削除しますか？<br>削除すると元に戻せません．</p>
+  <form action="/<%= system %>/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する" class="danger">
+  </form>
+  <a href="/<%= system %>">一覧に戻る</a>
+</body>
+</html>

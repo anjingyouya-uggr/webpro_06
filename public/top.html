@@ -3,20 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <title>トップページ</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
+    <a href="/public/top.html" class="now">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
     <a href="/playlist">音楽の擬似プレイリスト</a>
   </nav>
   <h1>Webプログラミング レポート</h1>
   <p>作成した3つのシステムです．</p>
-  <ul>
-    <li><a href="/training">筋トレ種目図鑑</a>：種目ごとに鍛える部位ややり方を記録する</li>
-    <li><a href="/wishlist">買いたいものリスト</a>：買いたいものを値段などと一緒に記録する</li>
-    <li><a href="/playlist">音楽の擬似プレイリスト</a>：好きな曲の情報を記録して並べる</li>
-  </ul>
+  <a href="/training" class="card training">
+    <b>💪 筋トレ種目図鑑</b><br>
+    <span>種目ごとに鍛える部位ややり方を記録する</span>
+  </a>
+  <a href="/wishlist" class="card wishlist">
+    <b>🛒 買いたいものリスト</b><br>
+    <span>買いたいものを値段などと一緒に記録する</span>
+  </a>
+  <a href="/playlist" class="card playlist">
+    <b>🎵 音楽の擬似プレイリスト</b><br>
+    <span>好きな曲と，踊れるかどうかを記録する</span>
+  </a>
 </body>
 </html>

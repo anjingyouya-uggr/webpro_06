@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <title>曲の追加</title>
+  <link rel="stylesheet" href="/public/style.css">
 </head>
-<body>
+<body class="playlist">
   <nav>
-    <a href="/public/top.html">トップ</a> |
-    <a href="/training">筋トレ種目図鑑</a> |
-    <a href="/wishlist">買いたいものリスト</a> |
-    <a href="/playlist">音楽の擬似プレイリスト</a>
+    <a href="/public/top.html">トップ</a>
+    <a href="/training">筋トレ種目図鑑</a>
+    <a href="/wishlist">買いたいものリスト</a>
+    <a href="/playlist" class="now">音楽の擬似プレイリスト</a>
   </nav>
     <h2>曲の追加</h2>
     <form action="/playlist" method="POST">
@@ -23,6 +24,12 @@
         <input type="number" name="year" id="year" required><br>
         <label for="like">好き度（1〜5）：</label>
         <input type="number" name="like" id="like" min="1" max="5" required><br>
+        <label for="bpm">BPM：</label>
+        <input type="number" name="bpm" id="bpm" min="30" max="300" required><br>
+        <label for="mv">公式MVのURL：</label>
+        <input type="url" name="mv" id="mv" pattern="https://.*" placeholder="なければ空欄"><br>
+        <label for="dance">ダンス：</label>
+        <input type="radio" name="dance" value="踊れる">踊れる <input type="radio" name="dance" value="練習中">練習中 <input type="radio" name="dance" id="dance" value="まだ" checked>まだ<br>
         <input type="submit" value="登録">
     </form>
     <a href="/playlist">一覧に戻る</a>
